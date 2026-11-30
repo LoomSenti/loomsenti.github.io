@@ -13,7 +13,7 @@ To use **Deploy from a branch** instead, select `main` and `/(root)`. Replace ev
 
 ## Narration and feedback
 
-The audio player uses browser speech synthesis and requires an installed or browser-provided voice matching the page language. Azerbaijani voice support varies by browser and device. There are no bundled recordings. Full transcripts are available in every language. Playback controls work on the active exhibit. Changing speed during playback restarts the current sentence.
+The Azerbaijani page plays the recordings in `assets/audio/az/`. They were generated with [Kokoro-82M Azerbaijani](https://huggingface.co/orucexe/kokoro-tts-azerbaijani). English and Russian audio uses browser speech synthesis and requires a voice in the selected language. Full transcripts are available in every language. The speed control adjusts Azerbaijani playback at its current position. For browser speech, changing speed restarts the current sentence.
 
 The feedback form prepares a GitHub Issues draft on the published site with Issues enabled. The visitor reviews and posts it from GitHub. Posting requires a GitHub account and makes the message public on a public repository. A plain-text download is available on every installation. The site does not store the feedback itself.
 
@@ -31,4 +31,4 @@ The education section links to the [UNESCO inscription](https://ich.unesco.org/e
 
 ## Maintenance
 
-Update the corresponding `index.html` file for each language when adding or changing exhibit text. Each exhibit’s marked-up transcript is the source for browser narration. Shared styling and interaction are in `assets/site.css` and `assets/site.js`. The site uses no runtime framework, server, analytics or API keys.
+Update the corresponding `index.html` file for each language when adding or changing exhibit text. Each exhibit’s transcript is the source for narration. When editing an Azerbaijani transcript, update its bundled audio recording as well. Shared styling and interaction are in `assets/site.css` and `assets/site.js`. The site uses no runtime framework, server, analytics or API keys.
