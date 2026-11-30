@@ -1,0 +1,50 @@
+name: Deploy LoomSenti to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
+      - name: Prepare site
+        env:
+          PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
+          GITHUB_ISSUES_URL: ${{ github.server_url }}/${{ github.repository }}/issues/new
+        run: |
+          mkdir _site
+          cp -r index.html az ru assets robots.txt sitemap.xml .nojekyll _site/
+          cd _site
+          python - <<'PY'
+          from pathlib import Path
+          from os import environ
+          base = environ["PAGES_BASE_URL"].rstrip("/") + "/"
+          paths = [Path("robots.txt"), Path("sitemap.xml"), *Path(".").glob("**/index.html")]
+          for path in paths:
+              path.write_text(path.read_text(encoding="utf-8")
+                  .replace("https://example.invalid/loomsenti/", base)
+                  .replace('data-repository=""', f'data-repository="{environ["GITHUB_ISSUES_URL"]}"'),
+                  encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        id: deployment
