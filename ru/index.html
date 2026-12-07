@@ -20,10 +20,10 @@
   <meta property="og:image" content="https://example.invalid/loomsenti/assets/dragon.webp">
   <meta property="og:image:alt" content="Вытянутый рыжевато-красный ковёр со светло-коричневыми фигурами, тёмно-синими углами и узкой цветочной каймой.">
   <link rel="icon" type="image/png" href="../assets/icon.png">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LoomSenti — Heritage Beyond Sight","url":"https://example.invalid/loomsenti/ru/","description":"Откройте азербайджанское ковровое наследие через бесплатные аудиоописания, расшифровки и музейные экспонаты на русском, азербайджанском и английском.","inLanguage":"ru","creator":{"@type":"Person","name":"Hasan Habibzada"}}</script>
   <script type="application/json" id="interface-text">{"results":["1 экспонат","{n} экспоната","{n} экспонатов"],"play":"Воспроизвести","pause":"Пауза","resume":"Продолжить","unsupported":"Синтез речи здесь недоступен. Полное описание приведено ниже.","noVoice":"На устройстве нет голоса для этого языка. Можно прочитать описание ниже или установить подходящий голос.","playbackError":"Озвучить описание не удалось. Попробуйте снова или прочитайте текст.","playing":"Идёт воспроизведение.","paused":"Воспроизведение приостановлено.","completed":"Аудиоописание завершено.","rateRestart":"Скорость изменена. Текущее предложение воспроизводится сначала.","feedback":"Отзывы о доступности","feedbackPublic":"Отзывы после публикации в GitHub общедоступны. Для публикации нужен аккаунт GitHub. Не указывайте личные данные. Черновик можно сохранить как текстовый файл.","downloaded":"Черновик отзыва скачан."}</script>
-  <script src="../assets/site.js" defer></script>
+  <script src="../assets/site.js?v=2" defer></script>
 </head>
 <body data-repository="">
   <a class="skip" href="#main">Перейти к основному содержанию</a>
@@ -72,6 +72,7 @@
         <h2 id="museum" tabindex="-1">Доступный цифровой музей</h2>
         <p>Исследуйте коллекцию по технике ткачества. К каждому экспонату прилагаются музейный снимок, каталожная карточка и описание, которое можно прочитать или прослушать.</p>
       </div>
+      <p class="collection-link"><a href="#field-collection">Посмотреть ковры из мастерской</a></p>
       <div class="filters" id="filters" hidden>
         <label for="technique">Техника ткачества</label>
         <select id="technique"><option value="all">Все техники</option><option value="pile">Узелковый ворс</option><option value="flat">Безворсовое ткачество (сумах)</option></select>
@@ -190,6 +191,28 @@
       </div>
     </article>
     </section>
+    <section class="section field-section" aria-labelledby="field-collection">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="field-collection" tabindex="-1">Ковры из мастерской</h2>
+          <p>Эти фотографии сделаны во время встреч с Sulhiyya. Описания помогают рассмотреть то, что видно на каждом снимке, от центрального рисунка до каймы.</p>
+        </div>
+        <div class="cards field-gallery">
+          <figure class="card field-card">
+            <div class="thumb"><img src="../assets/field/red-medallion.jpg" width="900" height="1200" alt="На тёмном поле висящего ковра крупный красный медальон и угловатые светлые линии." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Ковёр с красным медальоном</h3><p>Начните с маленькой звездообразной фигуры в центре. Красный ступенчатый контур вокруг неё расширяется, а ближе к краям его сменяют узкие полосы орнамента.</p></figcaption>
+          </figure>
+          <figure class="card field-card">
+            <div class="thumb"><img src="../assets/field/repeating-motifs.jpg" width="900" height="1200" alt="Фрагмент красного ковра с синими, кремовыми и золотистыми фигурами, загнутыми с одного конца." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Ковёр с повторяющимися изогнутыми мотивами</h3><p>Изогнутые фигуры повторяются рядами со смещением. Промежутки заполняют мелкие ромбы и цветы, а точечный контур помогает проследить форму крупных мотивов.</p></figcaption>
+          </figure>
+          <figure class="card field-card">
+            <div class="thumb"><img src="../assets/field/blue-floral.jpg" width="900" height="1200" alt="Длинный тёмно-синий ковёр с мелкими разноцветными цветами и красным узорным бордюром." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Тёмно-синий ковёр с цветами</h3><p>На тёмно-синем поле рассыпаны красные, коралловые, жёлтые и голубые цветы. Поле обрамляют чередующиеся тонкие полосы, за которыми идёт более широкий внешний бордюр.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
     <section class="section heritage" aria-labelledby="heritage">
       <div class="wrap">
         <div class="section-head"><h2 id="heritage" tabindex="-1">Познакомьтесь с наследием</h2><p>Узнайте, как ткут ковры, чем различаются региональные традиции и как читать орнамент в его контексте.</p></div>
@@ -208,14 +231,26 @@
     <section class="section wrap" aria-labelledby="impact">
       <h2 id="impact" tabindex="-1">Наш вклад</h2>
       <div class="split">
-        <div class="decision"><h3>Что уже доступно</h3><p>Три экспоната с музейными фотографиями и пространственными описаниями, а также бесплатные учебные материалы на русском, азербайджанском и английском. У каждого экспоната есть ссылка на музейный каталог.</p></div>
+        <div class="decision"><h3>Что уже доступно</h3><p>Три музейных экспоната из каталога и три фотографии из мастерской дополнены описаниями на русском, азербайджанском и английском. Для музейных экспонатов также доступны аудиоописания и ссылки на каталог.</p></div>
         <div class="decision"><h3>К чему мы стремимся</h3><ul class="impact"><li>Сохранять знания об азербайджанском ковроткачестве, опираясь на проверяемые источники.</li><li>Расширять доступ к художественному образованию с помощью многоязычных материалов и управления с клавиатуры.</li><li>Создавать равные возможности для участия в культурной жизни с помощью доступного дизайна и обратной связи.</li></ul></div>
       </div>
     </section>
     <div class="section founder">
       <div class="wrap split">
-        <section aria-labelledby="founder"><h2 id="founder" tabindex="-1">Основатель</h2><h3>Гасан Габибзаде</h3><p>Гасан Габибзаде основал LoomSenti, чтобы соединить азербайджанское ковровое наследие и инклюзивные технологии. Он хочет создать музей, где посетители смогут представить ковёр по тому, как описаны его мотивы, цвета и кайма.</p></section>
-        <section aria-labelledby="journey"><h2 id="journey" tabindex="-1">Путь проекта</h2><p>Цифровой музей начинается с экспонатов, описанных в каталогах, и опубликованных материалов о наследии. Здесь появятся фотографии и заметки из полевых исследований Гасана Габибзаде, когда они будут подготовлены к публикации.</p></section>
+        <section aria-labelledby="founder">
+          <h2 id="founder" tabindex="-1">Основатель</h2>
+          <h3>Hasan Habibzada</h3>
+          <figure class="founder-photo">
+            <img src="../assets/field/hasan-and-sulhiyya.jpg" width="900" height="1200" alt="Hasan Habibzada и Sulhiyya стоят рядом в комнате, стены которой увешаны коврами." loading="lazy" decoding="async">
+            <figcaption>Hasan Habibzada и Sulhiyya рядом с коврами в мастерской.</figcaption>
+          </figure>
+        </section>
+        <section class="journey-story" aria-labelledby="journey">
+          <h2 id="journey" tabindex="-1">Чему меня научила Sulhiyya</h2>
+          <p>Я много лет интересуюсь азербайджанскими коврами и давно знаком с Sulhiyya, местной мастерицей по ковроткачеству. Она научила меня различать виды ковров и показала детали, которые я раньше пропускал. Я начал замечать, как мастерица располагает орнамент по всему полю ковра и как кайма связывает рисунок воедино.</p>
+          <p>Мы вместе придумали LoomSenti. Мне хотелось передать дальше то, чему научила меня Sulhiyya, и мы обсуждали, как поделиться этим с людьми, которые могут никогда не попасть в мастерскую. Так появился цифровой музей, где незрячие и слабовидящие посетители могут знакомиться с коврами с помощью аудиоописаний и текстов.</p>
+          <p>Знания о ковроткачестве передаются из поколения в поколение, когда люди находят время показать друг другу, на какие детали стоит обратить внимание. Через LoomSenti я передаю дальше часть того, чему меня научила Sulhiyya.</p>
+        </section>
       </div>
     </div>
     <section class="section feedback" aria-labelledby="feedback">

@@ -13,7 +13,7 @@ To use **Deploy from a branch** instead, select `main` and `/(root)`. Replace ev
 
 ## Narration and feedback
 
-The Azerbaijani page plays the recordings in `assets/audio/az/`. They were generated with [Kokoro-82M Azerbaijani](https://huggingface.co/orucexe/kokoro-tts-azerbaijani). English and Russian audio uses browser speech synthesis and requires a voice in the selected language. Full transcripts are available in every language. The speed control adjusts Azerbaijani playback at its current position. For browser speech, changing speed restarts the current sentence.
+The Azerbaijani page uses native audio controls and direct downloads for the three WAV recordings in `assets/audio/az/`. Playback and downloads work with JavaScript disabled. The optional speed control adjusts Azerbaijani playback at its current position. The WAV recordings were generated with [Kokoro-82M Azerbaijani](https://huggingface.co/orucexe/kokoro-tts-azerbaijani). English and Russian audio uses browser speech synthesis and requires a voice in the selected language. Full transcripts are available in every language. For browser speech, changing speed restarts the current sentence.
 
 The feedback form prepares a GitHub Issues draft on the published site with Issues enabled. The visitor reviews and posts it from GitHub. Posting requires a GitHub account and makes the message public on a public repository. A plain-text download is available on every installation. The site does not store the feedback itself.
 
@@ -27,7 +27,7 @@ The three photographs are The Metropolitan Museum of Art public-domain images ma
 | `assets/shirvan.webp` | [Carpet Fragment, 23.211.20](https://www.metmuseum.org/art/collection/search/447723), Rogers Fund, 1923 | Public domain |
 | `assets/karabakh.webp` | [Dragon Carpet, 1971.263.5](https://www.metmuseum.org/art/collection/search/452312), Gift of Joseph V. McMullan, 1971 | Public domain |
 
-The education section links to the [UNESCO inscription](https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389), the [Azerbaijan Ministry of Foreign Affairs' account of the seven schools](https://beijing.mfa.gov.az/en/news/a-delegation-led-by-chairman-of-the-standing-committee-of-the-national-peoples-congress-npc-of-china-li-zhanshu-visited-the-carpet-museum) and a Met catalogue record. The field-research section can accept founder photographs when they are available. Add a caption, descriptive alternative text, and credit for each photograph in each language. Keep field photographs distinct from the museum’s catalogue images.
+The education section links to the [UNESCO inscription](https://ich.unesco.org/en/RL/traditional-art-of-azerbaijani-carpet-weaving-in-the-republic-of-azerbaijan-00389), the [Azerbaijan Ministry of Foreign Affairs' account of the seven schools](https://beijing.mfa.gov.az/en/news/a-delegation-led-by-chairman-of-the-standing-committee-of-the-national-peoples-congress-npc-of-china-li-zhanshu-visited-the-carpet-museum) and a Met catalogue record. The workshop photographs in `assets/field/` were supplied by Hasan Habibzada. Each carpet photograph has a visual description in all three languages. The founder section includes the photograph of Hasan Habibzada and Sulhiyya and his account of how they developed the idea together.
 
 ## Maintenance
 

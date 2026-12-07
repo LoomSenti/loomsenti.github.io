@@ -77,6 +77,10 @@ figure { margin:0 }
 .card-body { padding:1.15rem; display:flex; flex-direction:column; align-items:flex-start; flex:1 }
 .card-body p { color:var(--muted); font-size:.9rem }
 .card-body a { margin-top:auto; padding:.4rem 0; font-weight:700 }
+.collection-link { font-weight:700; margin-block:.2rem 1rem }
+.field-section { background:var(--white); border-block-start:1px solid var(--border) }
+.field-card .thumb { height:clamp(17rem,32vw,26rem) }
+.field-card .thumb img { object-fit:contain }
 .filters { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; margin:.85rem 0 1.2rem }
 .filters label { font-weight:650 }
 .filters p { margin:0 }
@@ -92,6 +96,9 @@ dd { margin:0; min-width:0; overflow-wrap:anywhere }
 .player { background:var(--wash); padding:.8rem 1rem; margin:1rem 0 }
 .controls { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem }
 .controls label { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem }
+.player audio { display:block; width:100%; max-width:100%; margin-bottom:.55rem }
+.recording-options { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem 1rem }
+.recording-options a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:650; font-size:.9rem }
 .player p,.note { color:var(--muted); font-size:.89rem }
 .player p { margin:.45rem 0 0 }
 .player [role=status]:empty,.feedback [role=status]:empty { margin:0 }
@@ -111,6 +118,10 @@ button:disabled { opacity:.72; cursor:default }
 .impact li { margin-bottom:.55rem; padding-inline-start:1.15rem; position:relative }
 .impact li::before { content:''; position:absolute; inset-inline-start:0; top:.65em; width:.43em; height:.43em; background:currentColor; transform:rotate(45deg) }
 .founder { border-block:1px solid var(--border); background:var(--wash) }
+.founder-photo { max-width:32rem; margin-top:1rem }
+.founder-photo img { width:100%; aspect-ratio:6/5; object-fit:cover; object-position:center 66%; border:1px solid var(--border) }
+.founder-photo figcaption { margin-top:.45rem; font-size:.86rem; color:var(--muted) }
+.journey-story p { max-width:62ch }
 .feedback { background:var(--white) }
 .feedback form { max-width:40rem }
 .feedback label { font-weight:700; display:block; margin-bottom:.35rem }

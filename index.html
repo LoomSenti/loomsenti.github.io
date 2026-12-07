@@ -20,10 +20,10 @@
   <meta property="og:image" content="https://example.invalid/loomsenti/assets/dragon.webp">
   <meta property="og:image:alt" content="Tall rust-red carpet with linked tan shapes, dark blue angular forms and a slim floral border.">
   <link rel="icon" type="image/png" href="./assets/icon.png">
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/site.css?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LoomSenti — Heritage Beyond Sight","url":"https://example.invalid/loomsenti/","description":"Explore Azerbaijani carpet heritage through free audio descriptions, transcripts and sourced museum exhibits in Azerbaijani, English and Russian.","inLanguage":"en","creator":{"@type":"Person","name":"Hasan Habibzada"}}</script>
   <script type="application/json" id="interface-text">{"results":["1 exhibit","{n} exhibits"],"play":"Play","pause":"Pause","resume":"Resume","unsupported":"Speech synthesis is unavailable here. The complete transcript is below.","noVoice":"No voice for this language is available on this device. Use the complete transcript below or install a matching voice.","playbackError":"Audio could not play. You can retry or read the transcript.","playing":"Playing audio description.","paused":"Audio paused.","completed":"Audio description finished.","rateRestart":"Playback speed changed. The current sentence restarts.","feedback":"Accessibility Feedback","feedbackPublic":"GitHub feedback is public when posted and requires a GitHub account. Please leave out private information. You can save your draft as a text file.","downloaded":"Your feedback draft was downloaded."}</script>
-  <script src="./assets/site.js" defer></script>
+  <script src="./assets/site.js?v=2" defer></script>
 </head>
 <body data-repository="">
   <a class="skip" href="#main">Skip to main content</a>
@@ -72,6 +72,7 @@
         <h2 id="museum" tabindex="-1">Accessible Digital Museum</h2>
         <p>Explore the collection by weaving technique. Each exhibit pairs a museum photograph and a catalogue record with a description you can listen to or read.</p>
       </div>
+      <p class="collection-link"><a href="#field-collection">See the workshop collection</a></p>
       <div class="filters" id="filters" hidden>
         <label for="technique">Weaving technique</label>
         <select id="technique"><option value="all">All techniques</option><option value="pile">Knotted pile</option><option value="flat">Flatweave (sumakh)</option></select>
@@ -190,6 +191,28 @@
       </div>
     </article>
     </section>
+    <section class="section field-section" aria-labelledby="field-collection">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="field-collection" tabindex="-1">Carpets from the workshop</h2>
+          <p>These photographs record carpets from visits with Sulhiyya. The descriptions follow what is visible in each photograph, from the main pattern to the border.</p>
+        </div>
+        <div class="cards field-gallery">
+          <figure class="card field-card">
+            <div class="thumb"><img src="./assets/field/red-medallion.jpg" width="900" height="1200" alt="Hanging carpet with a large red central medallion and angular cream outlines on a dark field." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Red medallion carpet</h3><p>Start with the small star-like shape at the centre. Its stepped red surround expands across the carpet, then gives way to a succession of narrow patterned borders.</p></figcaption>
+          </figure>
+          <figure class="card field-card">
+            <div class="thumb"><img src="./assets/field/repeating-motifs.jpg" width="900" height="1200" alt="Red carpet detail with blue, cream and gold shapes that curl at one end." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Carpet with repeating curved motifs</h3><p>The curved shapes repeat in staggered rows. Small diamonds and flowers fill the spaces between them, with dotted outlines making the larger shapes easier to trace.</p></figcaption>
+          </figure>
+          <figure class="card field-card">
+            <div class="thumb"><img src="./assets/field/blue-floral.jpg" width="900" height="1200" alt="Tall dark blue carpet with small multicoloured flowers and red patterned borders." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Dark blue floral carpet</h3><p>Flowers in red, coral, yellow and pale blue are spaced across a dark blue field. Thin, alternating bands surround the field and give way to a wider outer border.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
     <section class="section heritage" aria-labelledby="heritage">
       <div class="wrap">
         <div class="section-head"><h2 id="heritage" tabindex="-1">Explore Heritage</h2><p>Learn how carpets are woven, how traditions vary across places, and how to read a pattern in context.</p></div>
@@ -208,14 +231,26 @@
     <section class="section wrap" aria-labelledby="impact">
       <h2 id="impact" tabindex="-1">Our Impact</h2>
       <div class="split">
-        <div class="decision"><h3>Available on this site</h3><p>Three documented exhibits with photographs and spatial descriptions in Azerbaijani, English and Russian, along with free educational readings. Each exhibit links to its museum catalogue record.</p></div>
+        <div class="decision"><h3>Available on this site</h3><p>Three catalogued museum exhibits and three additional workshop photographs come with descriptions in English, Azerbaijani and Russian. The catalogued exhibits also have audio descriptions and links to their museum records.</p></div>
         <div class="decision"><h3>What we aim to achieve</h3><ul class="impact"><li>Preserve knowledge of Azerbaijani carpet weaving through clearly sourced records.</li><li>Widen access to art education with multilingual resources and keyboard-friendly tools.</li><li>Support equal opportunities for cultural participation through accessible digital design and visitor feedback.</li></ul></div>
       </div>
     </section>
     <div class="section founder">
       <div class="wrap split">
-        <section aria-labelledby="founder"><h2 id="founder" tabindex="-1">Founder</h2><h3>Hasan Habibzada</h3><p>Hasan Habibzada founded LoomSenti to bring Azerbaijani carpet heritage and inclusive technology together. His vision is a museum where a visitor can build a mental map of a carpet from the way its motifs, colours and borders are described.</p></section>
-        <section aria-labelledby="journey"><h2 id="journey" tabindex="-1">Our Journey</h2><p>The digital museum begins with catalogued carpets and published heritage sources. This section is reserved for photographs and notes from Hasan Habibzada’s field research as documented material becomes available.</p></section>
+        <section aria-labelledby="founder">
+          <h2 id="founder" tabindex="-1">Founder</h2>
+          <h3>Hasan Habibzada</h3>
+          <figure class="founder-photo">
+            <img src="./assets/field/hasan-and-sulhiyya.jpg" width="900" height="1200" alt="Hasan Habibzada and Sulhiyya stand together in a room lined with woven carpets." loading="lazy" decoding="async">
+            <figcaption>Hasan Habibzada and Sulhiyya with carpets from the workshop.</figcaption>
+          </figure>
+        </section>
+        <section class="journey-story" aria-labelledby="journey">
+          <h2 id="journey" tabindex="-1">What Sulhiyya taught me</h2>
+          <p>I had been interested in Azerbaijani carpets for years, and I had known Sulhiyya, a local carpet weaver, for a long time. She taught me to distinguish different kinds of carpets and showed me details I used to overlook. I began to notice how a weaver arranges the motifs across the field and how the border brings the design together.</p>
+          <p>We came up with LoomSenti together. I wanted to pass on what I had learned from Sulhiyya, and we talked about how to share it with people who might never visit a workshop. That led to a digital museum where blind and low-vision visitors can explore a carpet through audio descriptions and transcripts.</p>
+          <p>Knowledge of carpet weaving has travelled from one generation to the next because people take the time to show each other what to look for. With LoomSenti, I get to carry a little of what Sulhiyya taught me forward.</p>
+        </section>
       </div>
     </div>
     <section class="section feedback" aria-labelledby="feedback">

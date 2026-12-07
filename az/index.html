@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://example.invalid/loomsenti/assets/dragon.webp">
   <meta property="og:image:alt" content="Qırmızımtıl-qəhvəyi uzun xalça. Açıq qəhvəyi naxışlar, tünd göy bucaqlı formalar və nazik çiçəkli haşiyə.">
   <link rel="icon" type="image/png" href="../assets/icon.png">
-  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/site.css?v=2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"LoomSenti — Heritage Beyond Sight","url":"https://example.invalid/loomsenti/az/","description":"Azərbaycan xalça irsini Azərbaycan, ingilis və rus dillərində pulsuz audiotəsvirlər, mətnlər və mənbəli muzey eksponatları ilə kəşf edin.","inLanguage":"az","creator":{"@type":"Person","name":"Hasan Habibzada"}}</script>
   <script type="application/json" id="interface-text">{"results":["1 eksponat","{n} eksponat"],"play":"Dinlə","pause":"Fasilə ver","resume":"Davam et","unsupported":"Bu brauzerdə nitq sintezi işləmir. Tam mətn təsviri aşağıdadır.","noVoice":"Cihazınızda bu dil üçün səs yoxdur. Aşağıdakı tam təsviri oxuya və ya uyğun səs quraşdıra bilərsiniz.","loading":"Audio yüklənir…","playbackError":"Səs oxudulmadı. Yenidən cəhd edə və ya tam təsviri oxuya bilərsiniz.","playing":"Audiotəsvir səsləndirilir.","paused":"Səsləndirməyə fasilə verildi.","completed":"Audiotəsvir bitdi.","rateRestart":"Sürət dəyişdirildi. Cari cümlə əvvəldən səslənir.","feedback":"Əlçatanlıq barədə rəy","feedbackPublic":"GitHub-da dərc olunan rəylər açıqdır. Göndərmək üçün GitHub hesabı lazımdır. Şəxsi məlumat yazmayın. Rəyin qaralamasını mətn faylı kimi saxlaya bilərsiniz.","downloaded":"Rəyin qaralaması endirildi."}</script>
   <script src="../assets/site.js?v=2" defer></script>
@@ -72,6 +72,7 @@
         <h2 id="museum" tabindex="-1">Əlçatan rəqəmsal muzey</h2>
         <p>Kolleksiyanı toxuma üsuluna görə araşdırın. Hər eksponat üçün muzey fotosu və kataloq qeydi ilə yanaşı, dinləyə və oxuya biləcəyiniz təsvir var.</p>
       </div>
+      <p class="collection-link"><a href="#field-collection">Emalatxanadakı xalçalara bax</a></p>
       <div class="filters" id="filters" hidden>
         <label for="technique">Toxuma üsulu</label>
         <select id="technique"><option value="all">Bütün üsullar</option><option value="pile">Düyünlü xov</option><option value="flat">Xovsuz toxuma (sumax)</option></select>
@@ -108,17 +109,19 @@
           <h4>Tarixi məlumat</h4>
           <p>Metropoliten Muzeyi yun xalçanı XVII əsrə aid edir. Xalça indiki Azərbaycan ərazisinə aid edilsə də, bölgə dəqiq müəyyənləşdirilməyib. Xalça 1922-ci ildə Ceyms F. Ballardın hədiyyəsi kimi kolleksiyaya daxil olub.</p>
           <p><a href="https://www.metmuseum.org/art/collection/search/447577">Metropoliten Muzeyinin kataloq qeydi<span class="sr-only">, Əjdahalı xalça</span></a></p>
-          <div class="player" data-player role="group" aria-label="Audiotəsvir, Əjdahalı xalça" hidden>
-            <audio preload="none" src="../assets/audio/az/dragon.wav"></audio>
-            <div class="controls">
-              <button type="button" data-play>Dinlə</button>
-              <button type="button" data-pause disabled>Fasilə ver</button>
-              <button type="button" data-replay>Yenidən dinlə</button>
-              <label for="speed-dragon">Sürət
+          <div class="player" data-player role="group" aria-label="Audiotəsvir, Əjdahalı xalça">
+            <audio controls preload="none" aria-label="Audiotəsvir, Əjdahalı xalça">
+              <source src="../assets/audio/az/dragon.wav" type="audio/wav">
+            </audio>
+            <div class="recording-options">
+              <div class="controls" data-rate-control hidden>
+                <label for="speed-dragon">Sürət
                 <select id="speed-dragon" data-speed>
                   <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
                 </select>
               </label>
+              </div>
+              <a href="../assets/audio/az/dragon.wav" download>Audio faylını endir<span class="sr-only">, Audiotəsvir, Əjdahalı xalça</span></a>
             </div>
             <p class="status" role="status"></p>
           </div>
@@ -140,17 +143,19 @@
           <h4>Tarixi məlumat</h4>
           <p>Metropoliten Muzeyi fraqmenti XIX əsrin əvvəlinə və Şirvana aid edir. O, 1923-cü ildə Rocers Fondu vasitəsilə kolleksiyaya daxil olub. Qalan kənar və ara sahə bütöv xalçanın kompozisiyasını müəyyənləşdirmək üçün kifayət etmir.</p>
           <p><a href="https://www.metmuseum.org/art/collection/search/447723">Metropoliten Muzeyinin kataloq qeydi<span class="sr-only">, Şirvan xalçasının fraqmenti</span></a></p>
-          <div class="player" data-player role="group" aria-label="Audiotəsvir, Şirvan xalçasının fraqmenti" hidden>
-            <audio preload="none" src="../assets/audio/az/shirvan.wav"></audio>
-            <div class="controls">
-              <button type="button" data-play>Dinlə</button>
-              <button type="button" data-pause disabled>Fasilə ver</button>
-              <button type="button" data-replay>Yenidən dinlə</button>
-              <label for="speed-shirvan">Sürət
+          <div class="player" data-player role="group" aria-label="Audiotəsvir, Şirvan xalçasının fraqmenti">
+            <audio controls preload="none" aria-label="Audiotəsvir, Şirvan xalçasının fraqmenti">
+              <source src="../assets/audio/az/shirvan.wav" type="audio/wav">
+            </audio>
+            <div class="recording-options">
+              <div class="controls" data-rate-control hidden>
+                <label for="speed-shirvan">Sürət
                 <select id="speed-shirvan" data-speed>
                   <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
                 </select>
               </label>
+              </div>
+              <a href="../assets/audio/az/shirvan.wav" download>Audio faylını endir<span class="sr-only">, Audiotəsvir, Şirvan xalçasının fraqmenti</span></a>
             </div>
             <p class="status" role="status"></p>
           </div>
@@ -172,17 +177,19 @@
           <h4>Tarixi məlumat</h4>
           <p>Metropoliten Muzeyi xalçanı Qarabağa aid edir və təkrarlanan fiqurları üslublaşdırılmış əjdahalar kimi izah edir. Cozef V. MakMullan əsəri 1971-ci ildə muzeyə bağışlayıb.</p>
           <p><a href="https://www.metmuseum.org/art/collection/search/452312">Metropoliten Muzeyinin kataloq qeydi<span class="sr-only">, Qarabağın əjdahalı sumaxı</span></a></p>
-          <div class="player" data-player role="group" aria-label="Audiotəsvir, Qarabağın əjdahalı sumaxı" hidden>
-            <audio preload="none" src="../assets/audio/az/karabakh.wav"></audio>
-            <div class="controls">
-              <button type="button" data-play>Dinlə</button>
-              <button type="button" data-pause disabled>Fasilə ver</button>
-              <button type="button" data-replay>Yenidən dinlə</button>
-              <label for="speed-karabakh">Sürət
+          <div class="player" data-player role="group" aria-label="Audiotəsvir, Qarabağın əjdahalı sumaxı">
+            <audio controls preload="none" aria-label="Audiotəsvir, Qarabağın əjdahalı sumaxı">
+              <source src="../assets/audio/az/karabakh.wav" type="audio/wav">
+            </audio>
+            <div class="recording-options">
+              <div class="controls" data-rate-control hidden>
+                <label for="speed-karabakh">Sürət
                 <select id="speed-karabakh" data-speed>
                   <option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option>
                 </select>
               </label>
+              </div>
+              <a href="../assets/audio/az/karabakh.wav" download>Audio faylını endir<span class="sr-only">, Audiotəsvir, Qarabağın əjdahalı sumaxı</span></a>
             </div>
             <p class="status" role="status"></p>
           </div>
@@ -192,6 +199,28 @@
         </div>
       </div>
     </article>
+    </section>
+    <section class="section field-section" aria-labelledby="field-collection">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="field-collection" tabindex="-1">Emalatxanadan xalçalar</h2>
+          <p>Bu fotolar Sulhiyya ilə görüşlər zamanı çəkilib. Təsvirlər hər fotoda görünən detalları əsas naxışdan haşiyəyədək izləyir.</p>
+        </div>
+        <div class="cards field-gallery">
+          <figure class="card field-card">
+            <div class="thumb"><img src="../assets/field/red-medallion.jpg" width="900" height="1200" alt="Tünd ara sahədə iri qırmızı medalyonu və açıq rəngli bucaqlı xətləri olan asılmış xalça." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Qırmızı medalyonlu xalça</h3><p>Mərkəzdəki kiçik ulduzabənzər naxışdan başlayın. Onu əhatə edən pilləli qırmızı fiqur eninə genişlənir, sonra ardıcıl dar naxışlı haşiyələrə keçir.</p></figcaption>
+          </figure>
+          <figure class="card field-card">
+            <div class="thumb"><img src="../assets/field/repeating-motifs.jpg" width="900" height="1200" alt="Qırmızı xalçanın üzərində bir ucu qıvrılan mavi, krem və qızılı fiqurların yaxından görünüşü." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Təkrarlanan əyri naxışlı xalça</h3><p>Qıvrım fiqurlar növbəli sıralarla təkrarlanır. Aralarını xırda romblar və çiçəklər doldurur, nöqtəli xətlər isə iri fiqurların konturlarını göstərir.</p></figcaption>
+          </figure>
+          <figure class="card field-card">
+            <div class="thumb"><img src="../assets/field/blue-floral.jpg" width="900" height="1200" alt="Xırda rəngarəng çiçəkləri və qırmızı naxışlı haşiyələri olan uzun tünd göy xalça." loading="lazy" decoding="async"></div>
+            <figcaption class="card-body"><h3>Tünd göy çiçəkli xalça</h3><p>Tünd göy ara sahədə qırmızı, mərcan rəngli, sarı və açıq mavi çiçəklər səpələnib. Ara sahəni növbələşən nazik zolaqlar, onları isə daha enli xarici haşiyə əhatə edir.</p></figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
     <section class="section heritage" aria-labelledby="heritage">
       <div class="wrap">
@@ -211,14 +240,26 @@
     <section class="section wrap" aria-labelledby="impact">
       <h2 id="impact" tabindex="-1">Təsirimiz</h2>
       <div class="split">
-        <div class="decision"><h3>Saytda mövcud olanlar</h3><p>Fotoşəkilləri və məkan yönümlü təsvirləri olan üç sənədləşdirilmiş eksponat, həmçinin pulsuz tədris materialları. Məzmun Azərbaycan, ingilis və rus dillərindədir. Hər eksponatdan muzeyin kataloq qeydinə keçid var.</p></div>
+        <div class="decision"><h3>Saytda mövcud olanlar</h3><p>Kataloqda qeyd edilmiş üç muzey eksponatı və emalatxanadan əlavə üç foto Azərbaycan, ingilis və rus dillərində təsvir olunub. Muzey eksponatları üçün audiotəsvirlər və kataloq keçidləri də var.</p></div>
         <div class="decision"><h3>Hədəflərimiz</h3><ul class="impact"><li>Aydın mənbələr əsasında Azərbaycan xalçaçılığına dair bilikləri qorumaq.</li><li>Çoxdilli materiallar və klaviatura ilə işləyən alətlərlə incəsənət təhsilinə çıxışı genişləndirmək.</li><li>Əlçatan rəqəmsal dizayn və ziyarətçi rəyləri ilə mədəni həyatda bərabər iştirak imkanlarını artırmaq.</li></ul></div>
       </div>
     </section>
     <div class="section founder">
       <div class="wrap split">
-        <section aria-labelledby="founder"><h2 id="founder" tabindex="-1">Təsisçi</h2><h3>Həsən Həbibzadə</h3><p>Həsən Həbibzadə Azərbaycan xalça irsi ilə inklüziv texnologiyanı bir araya gətirmək üçün LoomSenti-ni yaradıb. O, ziyarətçinin naxışların, rənglərin və haşiyələrin təsviri əsasında xalçanı zehnində canlandıra bildiyi bir muzey qurmaq istəyir.</p></section>
-        <section aria-labelledby="journey"><h2 id="journey" tabindex="-1">Layihənin yolu</h2><p>Rəqəmsal muzeyin ilk eksponatları kataloq qeydlərinə və dərc olunmuş irs mənbələrinə əsaslanır. Həsən Həbibzadənin sahə araşdırmasından sənədləşdirilmiş fotoşəkillər və qeydlər hazır olduqda burada yerləşdiriləcək.</p></section>
+        <section aria-labelledby="founder">
+          <h2 id="founder" tabindex="-1">Təsisçi</h2>
+          <h3>Hasan Habibzada</h3>
+          <figure class="founder-photo">
+            <img src="../assets/field/hasan-and-sulhiyya.jpg" width="900" height="1200" alt="Hasan Habibzada və Sulhiyya toxunmuş xalçalarla bəzədilmiş otaqda yan-yana dayanırlar." loading="lazy" decoding="async">
+            <figcaption>Hasan Habibzada və Sulhiyya emalatxanadakı xalçaların yanında.</figcaption>
+          </figure>
+        </section>
+        <section class="journey-story" aria-labelledby="journey">
+          <h2 id="journey" tabindex="-1">Sulhiyyadan öyrəndiklərim</h2>
+          <p>Uzun illərdir Azərbaycan xalçalarına maraq göstərirəm. Yerli xalçaçı Sulhiyyanı da çoxdan tanıyıram. O mənə müxtəlif xalçaları ayırd etməyi öyrətdi və əvvəllər gözümdən qaçan detalları göstərdi. Xalçaçının naxışları ara sahədə necə yerləşdirdiyini və haşiyənin bütün kompozisiyanı necə tamamladığını görməyə başladım.</p>
+          <p>LoomSenti ideyasını birlikdə düşündük. Sulhiyyadan öyrəndiklərimi başqalarına çatdırmaq istəyirdim. Bu bilikləri emalatxanaya gələ bilməyən insanlarla necə bölüşə biləcəyimiz barədə danışdıq. Beləcə, görmə məhdudiyyəti olan insanların xalçaları audiotəsvir və yazılı mətnlər vasitəsilə tanıya biləcəyi rəqəmsal muzey yarandı.</p>
+          <p>Xalçaçılıq biliyi nəsildən-nəslə ona görə keçir ki, insanlar bir-birinə hansı detallara diqqət yetirməyi göstərirlər. LoomSenti ilə Sulhiyyadan öyrəndiklərimin bir hissəsini mən də gələcək nəsillərə ötürürəm.</p>
+        </section>
       </div>
     </div>
     <section class="section feedback" aria-labelledby="feedback">

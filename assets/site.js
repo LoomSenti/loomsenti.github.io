@@ -63,14 +63,13 @@
   let index = 0;
   let mode = 'idle';
   let speedChangedWhilePaused = false;
-  let playbackRequest = null;
 
   const players = [...document.querySelectorAll('[data-player]')].map(node => {
     const article = node.closest('article');
     const recording = node.querySelector('audio');
     const narrate = recording ? [] : [...article.querySelectorAll('[data-narration] p')].flatMap(p => {
       const copy = p.textContent.trim();
-      if (!segmenter) return copy.match(/[^.!?]+[.!?]+|[^.!?]+$/gu).map(line => line.trim());
+      if (!segmenter) return (copy.match(/[^.!?]+[.!?]+|[^.!?]+$/gu) ?? []).map(line => line.trim());
       return [...segmenter.segment(copy)].map(part => part.segment.trim());
     }).filter(Boolean);
     return {
@@ -86,7 +85,7 @@
 
   function setMode(next) {
     mode = next;
-    if (!active) return;
+    if (!active || active.recording) return;
     active.play.textContent = text.play;
     active.pause.textContent = mode === 'paused' ? text.resume : text.pause;
     active.pause.disabled = mode === 'idle';
@@ -94,18 +93,18 @@
 
   function stop(clearStatus = true) {
     if (!active) return;
-    playbackRequest = null;
-    if (active.recording) {
-      active.recording.pause();
-      active.recording.currentTime = 0;
+    const player = active;
+    setMode('idle');
+    active = null;
+    if (player.recording) {
+      player.recording.pause();
+      if (player.recording.readyState > 0) player.recording.currentTime = 0;
     } else {
       utterance = null;
       engine.cancel();
       if (engine.paused) engine.resume();
     }
-    setMode('idle');
-    if (clearStatus) active.status.textContent = '';
-    active = null;
+    if (clearStatus) player.status.textContent = '';
     index = 0;
     speedChangedWhilePaused = false;
   }
@@ -115,15 +114,42 @@
     stop(false);
   }
 
-  function playRecording(player) {
-    const request = {};
-    playbackRequest = request;
-    player.status.textContent = text.loading;
-    player.recording.playbackRate = Number(player.speed.value);
-    player.recording.play().then(() => {
-      if (playbackRequest === request) player.status.textContent = text.playing;
-    }).catch(() => {
-      if (playbackRequest === request) failPlayback(player);
+  function applyRecordingSpeed(player) {
+    const rate = Number(player.speed.value);
+    player.recording.defaultPlaybackRate = rate;
+    player.recording.playbackRate = rate;
+  }
+
+  function bindRecording(player) {
+    const audio = player.recording;
+    player.node.querySelector('[data-rate-control]').hidden = false;
+    applyRecordingSpeed(player);
+    audio.addEventListener('play', () => {
+      if (active !== player) {
+        stop();
+        active = player;
+      }
+      applyRecordingSpeed(player);
+      setMode('playing');
+      player.status.textContent = text.loading;
+    });
+    audio.addEventListener('playing', () => {
+      if (active === player) player.status.textContent = text.playing;
+    });
+    audio.addEventListener('pause', () => {
+      if (active !== player || audio.ended) return;
+      setMode('paused');
+      player.status.textContent = text.paused;
+    });
+    audio.addEventListener('ended', () => {
+      if (active !== player || !audio.ended) return;
+      player.status.textContent = text.completed;
+      setMode('idle');
+      active = null;
+    });
+    audio.addEventListener('error', () => {
+      if (active === player) failPlayback(player);
+      else player.status.textContent = text.playbackError;
     });
   }
 
@@ -166,28 +192,12 @@
     speedChangedWhilePaused = false;
     index = 0;
     setMode('playing');
-    if (player.recording) {
-      playRecording(player);
-    } else {
-      player.status.textContent = text.playing;
-      speakSentence();
-    }
+    player.status.textContent = text.playing;
+    speakSentence();
   }
 
   function togglePause(player) {
     if (player !== active) return;
-    if (player.recording) {
-      if (mode === 'paused') {
-        setMode('playing');
-        playRecording(player);
-      } else {
-        playbackRequest = null;
-        player.recording.pause();
-        setMode('paused');
-        player.status.textContent = text.paused;
-      }
-      return;
-    }
     if (mode === 'paused') {
       setMode('playing');
       player.status.textContent = text.playing;
@@ -212,33 +222,27 @@
 
   for (const player of players) {
     player.node.hidden = false;
+    player.speed.value = allowedSpeeds.includes(preferences.speed) ? preferences.speed : '1';
     if (player.recording) {
-      player.recording.addEventListener('ended', () => {
-        if (active !== player || !player.recording.ended) return;
-        player.status.textContent = text.completed;
-        stop(false);
-      });
-      player.recording.addEventListener('error', () => {
-        if (active === player) failPlayback(player);
-      });
+      bindRecording(player);
     } else if (!engine) {
       player.controls.hidden = true;
       player.status.textContent = text.unsupported;
       continue;
+    } else {
+      player.play.addEventListener('click', () => {
+        if (active !== player) start(player);
+        else if (mode === 'paused') togglePause(player);
+      });
+      player.pause.addEventListener('click', () => togglePause(player));
+      player.replay.addEventListener('click', () => start(player));
     }
-    player.speed.value = allowedSpeeds.includes(preferences.speed) ? preferences.speed : '1';
-    player.play.addEventListener('click', () => {
-      if (active !== player) start(player);
-      else if (mode === 'paused') togglePause(player);
-    });
-    player.pause.addEventListener('click', () => togglePause(player));
-    player.replay.addEventListener('click', () => start(player));
     player.speed.addEventListener('change', () => {
       preferences.speed = player.speed.value;
       for (const other of players) other.speed.value = preferences.speed;
       save();
       if (active?.recording) {
-        active.recording.playbackRate = Number(preferences.speed);
+        applyRecordingSpeed(active);
       } else if (mode === 'paused') {
         speedChangedWhilePaused = true;
       } else if (mode === 'playing') {
