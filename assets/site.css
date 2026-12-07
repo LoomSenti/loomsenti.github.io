@@ -81,6 +81,8 @@ figure { margin:0 }
 .field-section { background:var(--white); border-block-start:1px solid var(--border) }
 .field-card .thumb { height:clamp(17rem,32vw,26rem) }
 .field-card .thumb img { object-fit:contain }
+.field-card .player { width:100%; margin:.3rem 0 .85rem }
+.field-card .field-description { width:100%; color:var(--ink); font-size:.94rem }
 .filters { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; margin:.85rem 0 1.2rem }
 .filters label { font-weight:650 }
 .filters p { margin:0 }

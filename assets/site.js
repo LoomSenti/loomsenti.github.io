@@ -56,6 +56,8 @@
 
   const supportsSpeech = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
   const engine = supportsSpeech ? window.speechSynthesis : null;
+  // Let the browser load its available voices before a visitor presses Play.
+  engine?.getVoices();
   const locale = {en:'en',ru:'ru-RU'}[root.lang];
   const segmenter = locale && typeof Intl.Segmenter === 'function' ? new Intl.Segmenter(locale,{granularity:'sentence'}) : null;
   let active = null;
@@ -263,7 +265,7 @@
       item.hidden = filter.value !== 'all' && item.dataset.kind !== filter.value;
     }
     if (active?.article.hidden) stop();
-    const visible = players.filter(player => !player.article.hidden).length;
+    const visible = players.filter(player => player.article.dataset.kind && !player.article.hidden).length;
     const pluralIndex = visible === 1 ? 0 : root.lang === 'ru' && visible >= 5 ? 2 : 1;
     count.textContent = text.results[pluralIndex].replace('{n}', visible);
   }
